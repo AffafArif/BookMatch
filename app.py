@@ -92,13 +92,13 @@ with open("prompts.yaml", 'r') as stream:
     
 agent = CodeAgent(
     model=model,
-    tools=[final_answer], ## add your tools here (don't remove final answer)
+    tools=[search_books, final_answer],
     max_steps=6,
     verbosity_level=1,
     grammar=None,
     planning_interval=None,
-    name=None,
-    description=None,
+    name="BookMatch",
+    description="An AI agent that recommends books based on user preferences.",
     prompt_templates=prompt_templates
 )
 
