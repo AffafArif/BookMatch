@@ -3,6 +3,8 @@ import datetime
 import requests
 import pytz
 import yaml
+import spaces
+import gradio as gr
 from tools.final_answer import FinalAnswerTool
 
 from Gradio_UI import GradioUI
@@ -103,4 +105,13 @@ agent = CodeAgent(
 )
 
 
-GradioUI(agent).launch()
+@spaces.GPU
+def respond(message, history):
+    return str(agent.run(message))
+
+
+gr.ChatInterface(
+    fn=respond,
+    title="BookMatch",
+    description="Get personalised book recommendations based on your preferences."
+).launch()
