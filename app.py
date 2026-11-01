@@ -1,4 +1,5 @@
-from smolagents import CodeAgent, DuckDuckGoSearchTool, OpenAIModel, load_tool, tool
+from smolagents import CodeAgent, DuckDuckGoSearchTool, load_tool, tool
+from smolagents.models import OpenAIModel
 import os
 import datetime
 import requests
