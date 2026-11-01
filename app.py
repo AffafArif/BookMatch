@@ -1,11 +1,15 @@
-from smolagents import CodeAgent, DuckDuckGoSearchTool, load_tool, tool
-from smolagents.models import OpenAIModel
 import os
 import datetime
 import requests
 import pytz
 import yaml
 import spaces
+from smolagents import (
+    CodeAgent,
+    OpenAIServerModel,
+    load_tool,
+    tool
+)
 import gradio as gr
 from tools.final_answer import FinalAnswerTool
 
@@ -80,12 +84,12 @@ final_answer = FinalAnswerTool()
 # If the agent does not answer, the model is overloaded, please use another model or the following Hugging Face Endpoint that also contains qwen2.5 coder:
 # model_id='https://pflgm2locj2t89co.us-east-1.aws.endpoints.huggingface.cloud' 
 
-model = OpenAIModel(
+model = OpenAIServerModel(
     model_id="gemini-3.1-flash-lite",
     api_base="https://generativelanguage.googleapis.com/v1beta/openai/",
     api_key=os.environ["GEMINI_API_KEY"],
-    max_tokens=2096,
     temperature=0.5,
+    max_tokens=2096,
 )
 
 
