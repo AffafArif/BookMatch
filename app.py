@@ -8,15 +8,52 @@ from tools.final_answer import FinalAnswerTool
 from Gradio_UI import GradioUI
 
 # Below is an example of a tool that does nothing. Amaze us with your creativity !
+
 @tool
-def my_custom_tool(arg1:str, arg2:int)-> str: #it's import to specify the return type
-    #Keep this format for the description / args / args description but feel free to modify the tool
-    """A tool that does nothing yet 
-    Args:
-        arg1: the first argument
-        arg2: the second argument
+def search_books(query: str) -> str:
     """
-    return "What magic will you build ?"
+    Search for books using the Google Books API.
+
+    Args:
+        query: Search keywords, genre, author or book title.
+    """
+    url = "https://www.googleapis.com/books/v1/volumes"
+
+    params = {
+        "q": query,
+        "maxResults": 10,
+        "printType": "books"
+    }
+
+    try:
+        response = requests.get(url, params=params, timeout=15)
+        response.raise_for_status()
+
+        data = response.json()
+        books = data.get("items", [])
+
+        if not books:
+            return "No books found."
+
+        results = []
+
+        for book in books:
+            info = book.get("volumeInfo", {})
+
+            results.append({
+                "title": info.get("title", "Unknown"),
+                "authors": info.get("authors", ["Unknown"]),
+                "description": info.get("description", "No description available"),
+                "categories": info.get("categories", []),
+                "page_count": info.get("pageCount", "Unknown"),
+                "average_rating": info.get("averageRating", "Not available")
+            })
+
+        return str(results)
+
+    except requests.RequestException as e:
+        return f"Book search failed: {str(e)}"
+
 
 @tool
 def get_current_time_in_timezone(timezone: str) -> str:
